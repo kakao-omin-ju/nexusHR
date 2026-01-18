@@ -1,0 +1,360 @@
+{
+  "persons": [
+    {
+      "person_id": "550e8400-e29b-41d4-a716-446655440001",
+      "display_name": "김철수",
+      "email": "chulsoo.kim@company.com",
+      "org_unit": "Platform",
+      "role_title": "Senior Engineer",
+      "github_id": "chulsoo.kim",
+      "jira_id": "jira-chulsoo.kim"
+    },
+    {
+      "person_id": "550e8400-e29b-41d4-a716-446655440002",
+      "display_name": "이영희",
+      "email": "younghee.lee@company.com",
+      "org_unit": "Payment",
+      "role_title": "Staff Engineer",
+      "github_id": "younghee.lee",
+      "jira_id": "jira-younghee.lee"
+    },
+    {
+      "person_id": "550e8400-e29b-41d4-a716-446655440003",
+      "display_name": "박민수",
+      "email": "minsoo.park@company.com",
+      "org_unit": "Frontend",
+      "role_title": "Tech Lead",
+      "github_id": "minsoo.park",
+      "jira_id": "jira-minsoo.park"
+    },
+    {
+      "person_id": "550e8400-e29b-41d4-a716-446655440004",
+      "display_name": "정수진",
+      "email": "sujin.jung@company.com",
+      "org_unit": "Data",
+      "role_title": "Engineer",
+      "github_id": "sujin.jung",
+      "jira_id": "jira-sujin.jung"
+    },
+    {
+      "person_id": "550e8400-e29b-41d4-a716-446655440005",
+      "display_name": "최동현",
+      "email": "donghyun.choi@company.com",
+      "org_unit": "Infrastructure",
+      "role_title": "Senior Engineer",
+      "github_id": "donghyun.choi",
+      "jira_id": "jira-donghyun.choi"
+    },
+    {
+      "person_id": "550e8400-e29b-41d4-a716-446655440006",
+      "display_name": "강지연",
+      "email": "jiyeon.kang@company.com",
+      "org_unit": "Platform",
+      "role_title": "Staff Engineer",
+      "github_id": "jiyeon.kang",
+      "jira_id": "jira-jiyeon.kang"
+    },
+    {
+      "person_id": "550e8400-e29b-41d4-a716-446655440007",
+      "display_name": "윤성호",
+      "email": "sungho.yoon@company.com",
+      "org_unit": "Payment",
+      "role_title": "Engineer",
+      "github_id": "sungho.yoon",
+      "jira_id": "jira-sungho.yoon"
+    },
+    {
+      "person_id": "550e8400-e29b-41d4-a716-446655440008",
+      "display_name": "임하나",
+      "email": "hana.lim@company.com",
+      "org_unit": "Frontend",
+      "role_title": "Senior Engineer",
+      "github_id": "hana.lim",
+      "jira_id": "jira-hana.lim"
+    },
+    {
+      "person_id": "550e8400-e29b-41d4-a716-446655440009",
+      "display_name": "조현우",
+      "email": "hyunwoo.jo@company.com",
+      "org_unit": "Data",
+      "role_title": "Tech Lead",
+      "github_id": "hyunwoo.jo",
+      "jira_id": "jira-hyunwoo.jo"
+    },
+    {
+      "person_id": "550e8400-e29b-41d4-a716-446655440010",
+      "display_name": "서예린",
+      "email": "yerin.seo@company.com",
+      "org_unit": "Infrastructure",
+      "role_title": "Engineer",
+      "github_id": "yerin.seo",
+      "jira_id": "jira-yerin.seo"
+    },
+    {
+      "person_id": "550e8400-e29b-41d4-a716-446655440011",
+      "display_name": "한승민",
+      "email": "seungmin.han@company.com",
+      "org_unit": "Platform",
+      "role_title": "Engineer",
+      "github_id": "seungmin.han",
+      "jira_id": "jira-seungmin.han"
+    },
+    {
+      "person_id": "550e8400-e29b-41d4-a716-446655440012",
+      "display_name": "오지훈",
+      "email": "jihoon.oh@company.com",
+      "org_unit": "Payment",
+      "role_title": "Senior Engineer",
+      "github_id": "jihoon.oh",
+      "jira_id": "jira-jihoon.oh"
+    }
+  ],
+  "artifacts": {
+    "github_prs": [
+      {
+        "artifact_id": "a0000001-0000-0000-0000-000000000001",
+        "key": "github:pr:1001",
+        "title": "feat: Kafka 메시지 처리 동시성 이슈 해결",
+        "url": "https://github.com/company/repo/pull/1001",
+        "author": "김철수",
+        "reviewers": ["이영희", "강지연"],
+        "skills": ["kafka", "concurrency"],
+        "additions": 342,
+        "deletions": 89
+      },
+      {
+        "artifact_id": "a0000001-0000-0000-0000-000000000002",
+        "key": "github:pr:1002",
+        "title": "fix: 결제 모듈 트랜잭션 롤백 버그 수정",
+        "url": "https://github.com/company/repo/pull/1002",
+        "author": "이영희",
+        "reviewers": ["윤성호", "오지훈"],
+        "skills": ["payment_system", "postgresql"],
+        "additions": 156,
+        "deletions": 43
+      },
+      {
+        "artifact_id": "a0000001-0000-0000-0000-000000000003",
+        "key": "github:pr:1003",
+        "title": "feat: Redis 캐시 레이어 추가로 API 응답속도 개선",
+        "url": "https://github.com/company/repo/pull/1003",
+        "author": "강지연",
+        "reviewers": ["김철수", "한승민"],
+        "skills": ["redis", "fastapi"],
+        "additions": 287,
+        "deletions": 34
+      },
+      {
+        "artifact_id": "a0000001-0000-0000-0000-000000000004",
+        "key": "github:pr:1004",
+        "title": "refactor: Spring Boot 3.0 마이그레이션",
+        "url": "https://github.com/company/repo/pull/1004",
+        "author": "오지훈",
+        "reviewers": ["이영희", "윤성호"],
+        "skills": ["spring", "java"],
+        "additions": 523,
+        "deletions": 412
+      },
+      {
+        "artifact_id": "a0000001-0000-0000-0000-000000000005",
+        "key": "github:pr:1005",
+        "title": "feat: GPT-4 기반 문서 요약 기능 구현",
+        "url": "https://github.com/company/repo/pull/1005",
+        "author": "조현우",
+        "reviewers": ["정수진", "서예린"],
+        "skills": ["llm_integration", "python"],
+        "additions": 445,
+        "deletions": 23
+      },
+      {
+        "artifact_id": "a0000001-0000-0000-0000-000000000006",
+        "key": "github:pr:1006",
+        "title": "fix: React 컴포넌트 메모리 누수 해결",
+        "url": "https://github.com/company/repo/pull/1006",
+        "author": "박민수",
+        "reviewers": ["임하나"],
+        "skills": ["react", "typescript"],
+        "additions": 89,
+        "deletions": 156
+      },
+      {
+        "artifact_id": "a0000001-0000-0000-0000-000000000007",
+        "key": "github:pr:1007",
+        "title": "feat: Kubernetes HPA 설정으로 오토스케일링 구현",
+        "url": "https://github.com/company/repo/pull/1007",
+        "author": "최동현",
+        "reviewers": ["서예린", "김철수"],
+        "skills": ["kubernetes", "docker"],
+        "additions": 178,
+        "deletions": 45
+      },
+      {
+        "artifact_id": "a0000001-0000-0000-0000-000000000008",
+        "key": "github:pr:1008",
+        "title": "feat: AWS Lambda 기반 서버리스 아키텍처 전환",
+        "url": "https://github.com/company/repo/pull/1008",
+        "author": "서예린",
+        "reviewers": ["최동현", "강지연"],
+        "skills": ["aws", "python"],
+        "additions": 634,
+        "deletions": 289
+      },
+      {
+        "artifact_id": "a0000001-0000-0000-0000-000000000009",
+        "key": "github:pr:1009",
+        "title": "fix: PostgreSQL 데드락 이슈 해결",
+        "url": "https://github.com/company/repo/pull/1009",
+        "author": "정수진",
+        "reviewers": ["조현우", "이영희"],
+        "skills": ["postgresql", "concurrency"],
+        "additions": 67,
+        "deletions": 23
+      },
+      {
+        "artifact_id": "a0000001-0000-0000-0000-000000000010",
+        "key": "github:pr:1010",
+        "title": "feat: OAuth 2.0 인증 플로우 구현",
+        "url": "https://github.com/company/repo/pull/1010",
+        "author": "한승민",
+        "reviewers": ["강지연", "김철수"],
+        "skills": ["security", "fastapi"],
+        "additions": 312,
+        "deletions": 56
+      },
+      {
+        "artifact_id": "a0000001-0000-0000-0000-000000000011",
+        "key": "github:pr:1011",
+        "title": "refactor: Django ORM 쿼리 최적화",
+        "url": "https://github.com/company/repo/pull/1011",
+        "author": "윤성호",
+        "reviewers": ["오지훈", "이영희"],
+        "skills": ["django", "postgresql"],
+        "additions": 145,
+        "deletions": 234
+      },
+      {
+        "artifact_id": "a0000001-0000-0000-0000-000000000012",
+        "key": "github:pr:1012",
+        "title": "feat: 분산 트랜잭션 Saga 패턴 구현",
+        "url": "https://github.com/company/repo/pull/1012",
+        "author": "김철수",
+        "reviewers": ["강지연", "최동현"],
+        "skills": ["distributed_system", "kafka"],
+        "additions": 567,
+        "deletions": 123
+      },
+      {
+        "artifact_id": "a0000001-0000-0000-0000-000000000013",
+        "key": "github:pr:1013",
+        "title": "fix: GCP Pub/Sub 메시지 유실 문제 해결",
+        "url": "https://github.com/company/repo/pull/1013",
+        "author": "최동현",
+        "reviewers": ["서예린"],
+        "skills": ["gcp", "distributed_system"],
+        "additions": 98,
+        "deletions": 34
+      },
+      {
+        "artifact_id": "a0000001-0000-0000-0000-000000000014",
+        "key": "github:pr:1014",
+        "title": "feat: MLflow 기반 모델 버전 관리 파이프라인",
+        "url": "https://github.com/company/repo/pull/1014",
+        "author": "조현우",
+        "reviewers": ["정수진", "김철수"],
+        "skills": ["ml_ops", "python"],
+        "additions": 423,
+        "deletions": 67
+      },
+      {
+        "artifact_id": "a0000001-0000-0000-0000-000000000015",
+        "key": "github:pr:1015",
+        "title": "feat: TypeScript strict 모드 전환 및 타입 안전성 강화",
+        "url": "https://github.com/company/repo/pull/1015",
+        "author": "임하나",
+        "reviewers": ["박민수"],
+        "skills": ["typescript", "react"],
+        "additions": 234,
+        "deletions": 189
+      }
+    ],
+    "jira_issues": [
+      {
+        "artifact_id": "b0000001-0000-0000-0000-000000000001",
+        "key": "jira:issue:PROJ-101",
+        "title": "실시간 알림 시스템 구축",
+        "url": "https://jira.company.com/browse/PROJ-101",
+        "assignee": "김철수",
+        "skills": ["kafka", "redis"],
+        "story_points": 8
+      },
+      {
+        "artifact_id": "b0000001-0000-0000-0000-000000000002",
+        "key": "jira:issue:PROJ-102",
+        "title": "결제 시스템 리팩토링",
+        "url": "https://jira.company.com/browse/PROJ-102",
+        "assignee": "이영희",
+        "skills": ["payment_system", "security"],
+        "story_points": 13
+      },
+      {
+        "artifact_id": "b0000001-0000-0000-0000-000000000003",
+        "key": "jira:issue:PROJ-103",
+        "title": "API 게이트웨이 성능 개선",
+        "url": "https://jira.company.com/browse/PROJ-103",
+        "assignee": "강지연",
+        "skills": ["fastapi", "redis"],
+        "story_points": 5
+      },
+      {
+        "artifact_id": "b0000001-0000-0000-0000-000000000004",
+        "key": "jira:issue:PROJ-104",
+        "title": "마이크로서비스 전환 프로젝트",
+        "url": "https://jira.company.com/browse/PROJ-104",
+        "assignee": "최동현",
+        "skills": ["docker", "kubernetes"],
+        "story_points": 21
+      },
+      {
+        "artifact_id": "b0000001-0000-0000-0000-000000000005",
+        "key": "jira:issue:PROJ-105",
+        "title": "AI 기반 추천 시스템 개발",
+        "url": "https://jira.company.com/browse/PROJ-105",
+        "assignee": "조현우",
+        "skills": ["llm_integration", "ml_ops"],
+        "story_points": 13
+      }
+    ]
+  },
+  "skill_summary": {
+    "kafka": ["김철수", "강지연"],
+    "redis": ["강지연", "김철수"],
+    "payment_system": ["이영희", "오지훈"],
+    "postgresql": ["이영희", "정수진", "윤성호"],
+    "concurrency": ["김철수", "정수진"],
+    "spring": ["오지훈"],
+    "java": ["오지훈"],
+    "fastapi": ["강지연", "한승민"],
+    "python": ["조현우", "서예린", "정수진"],
+    "llm_integration": ["조현우"],
+    "ml_ops": ["조현우"],
+    "react": ["박민수", "임하나"],
+    "typescript": ["박민수", "임하나"],
+    "kubernetes": ["최동현", "서예린"],
+    "docker": ["최동현"],
+    "aws": ["서예린"],
+    "gcp": ["최동현"],
+    "security": ["한승민", "이영희"],
+    "django": ["윤성호"],
+    "distributed_system": ["김철수", "최동현"]
+  },
+  "collaboration_pairs": [
+    {"pair": ["김철수", "이영희"], "interactions": 3, "context": "PR 리뷰"},
+    {"pair": ["김철수", "강지연"], "interactions": 5, "context": "PR 작성/리뷰, 같은 팀"},
+    {"pair": ["이영희", "윤성호"], "interactions": 4, "context": "결제팀 협업"},
+    {"pair": ["이영희", "오지훈"], "interactions": 3, "context": "결제팀 협업"},
+    {"pair": ["박민수", "임하나"], "interactions": 6, "context": "프론트엔드팀 협업"},
+    {"pair": ["조현우", "정수진"], "interactions": 4, "context": "데이터팀 협업"},
+    {"pair": ["최동현", "서예린"], "interactions": 5, "context": "인프라팀 협업"},
+    {"pair": ["김철수", "한승민"], "interactions": 2, "context": "플랫폼팀 협업"}
+  ]
+}
