@@ -1,6 +1,10 @@
+"""
+OrchestratorAgent - 워크플로우 제어 에이전트
+"""
 from typing import Optional
 from uuid import uuid4
-from datetime import datetime
+
+from agents import Agent
 
 from .base import BaseAgent
 from .ingestion import IngestionAgent
@@ -15,11 +19,15 @@ from src.schemas import RecommendationRequest, RecommendationResponse
 
 
 class OrchestratorAgent(BaseAgent):
-    """워크플로우 제어 에이전트"""
+    """워크플로우 제어 에이전트 - 다른 에이전트들을 조정"""
 
     def __init__(self, db=None):
         self.db = db or get_db()
-        super().__init__(name="OrchestratorAgent", description="워크플로우 제어", db=self.db)
+        super().__init__(
+            name="OrchestratorAgent",
+            instructions="워크플로우를 제어하고 다른 에이전트들을 조정합니다.",
+            db=self.db
+        )
 
         # 서브 에이전트
         self.ingestion_agent = IngestionAgent(self.db)
@@ -28,6 +36,14 @@ class OrchestratorAgent(BaseAgent):
         self.collaboration_agent = CollaborationGraphAgent(self.db)
         self.recruiter_agent = RecruiterAgent(self.db)
         self.guard_agent = GuardAgent(self.db)
+
+    def _create_agent(self) -> Agent:
+        """Orchestrator는 직접 LLM을 사용하지 않음"""
+        return Agent(
+            name=self.name,
+            instructions=self._instructions,
+            model="gpt-4o",
+        )
 
     async def run(self, excel_path: Optional[str] = None, *args, **kwargs):
         return await self.run_batch_pipeline(excel_path=excel_path)

@@ -55,11 +55,11 @@ class SkillClaimResponse(BaseModel):
 
 
 class EvidenceInfo(BaseModel):
-    artifact_id: UUID
-    artifact_type: str
+    artifact_id: Optional[UUID] = None
+    artifact_type: Optional[str] = None
     title: Optional[str] = None
     url: Optional[str] = None
-    strength: str
+    strength: str = "indirect"
 
 
 class CandidateRecommendation(BaseModel):

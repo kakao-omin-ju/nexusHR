@@ -2,6 +2,8 @@ from pathlib import Path
 import pandas as pd
 from supabase import Client
 
+from agents import Agent
+
 from .base import BaseAgent
 
 
@@ -9,13 +11,26 @@ class IngestionAgent(BaseAgent):
     """Excel 파일에서 GitHub/Jira 데이터를 읽어 Supabase에 저장
 
     Note: Person 데이터는 별도 API로 미리 등록되어 있어야 함
+    (LLM 미사용, 규칙 기반)
     """
 
     def __init__(self, db: Client):
-        super().__init__(name="IngestionAgent", description="데이터 수집 에이전트", db=db)
+        super().__init__(
+            name="IngestionAgent",
+            instructions="Excel 파일에서 GitHub/Jira 데이터를 읽어 Supabase에 저장합니다.",
+            db=db
+        )
         self._person_cache: dict[str, dict] = {}
         self._artifact_cache: dict[str, str] = {}  # key -> artifact_id
         self._edge_cache: set[tuple] = set()  # (person_id, artifact_id)
+
+    def _create_agent(self) -> Agent:
+        """IngestionAgent는 규칙 기반이므로 LLM 미사용"""
+        return Agent(
+            name=self.name,
+            instructions=self._instructions,
+            model="gpt-4o",
+        )
 
     async def run(self, excel_path: str) -> dict:
         results = {

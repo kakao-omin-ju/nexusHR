@@ -1,28 +1,60 @@
+"""
+OpenAI Agents SDK 기반 베이스 클래스
+"""
 from abc import ABC, abstractmethod
 from typing import Any, Optional
 from supabase import Client
 
-from .llm_utils import LLMClient
+from agents import Agent, Runner, function_tool, RunContextWrapper
 
 
 class BaseAgent(ABC):
-    """모든 에이전트의 베이스 클래스"""
+    """OpenAI Agents SDK 기반 베이스 에이전트"""
 
-    def __init__(self, name: str, description: str, db: Optional[Client] = None):
+    def __init__(self, name: str, instructions: str, db: Optional[Client] = None):
         self.name = name
-        self.description = description
         self.db = db
-        self.llm = LLMClient()
+        self._instructions = instructions
+        self._agent: Optional[Agent] = None
 
-    def call_llm(self, system: str, user: str, temperature: float = 0.3) -> str:
-        return self.llm.call(system, user, temperature)
+    @property
+    def agent(self) -> Agent:
+        """Agent 인스턴스 (lazy loading)"""
+        if self._agent is None:
+            self._agent = self._create_agent()
+        return self._agent
 
-    def call_llm_json(self, system: str, user: str, temperature: float = 0.3) -> dict:
-        return self.llm.call_json(system, user, temperature)
-
-    def call_llm_safe(self, system: str, user: str, fallback: dict, temperature: float = 0.3) -> tuple[dict, bool]:
-        return self.llm.call_json_safe(system, user, fallback, temperature)
+    @abstractmethod
+    def _create_agent(self) -> Agent:
+        """에이전트 생성 - 서브클래스에서 구현"""
+        pass
 
     @abstractmethod
     async def run(self, *args, **kwargs) -> Any:
+        """에이전트 실행 - 서브클래스에서 구현"""
         pass
+
+    async def run_agent(self, input_text: str, context: Optional[dict] = None) -> str:
+        """에이전트 실행 헬퍼"""
+        result = await Runner.run(
+            self.agent,
+            input_text,
+            context=context,
+        )
+        return result.final_output
+
+    def run_agent_sync(self, input_text: str, context: Optional[dict] = None) -> str:
+        """동기 에이전트 실행 헬퍼"""
+        result = Runner.run_sync(
+            self.agent,
+            input_text,
+            context=context,
+        )
+        return result.final_output
+
+
+class AgentContext:
+    """에이전트 실행 컨텍스트 (DB 접근용)"""
+
+    def __init__(self, db: Client):
+        self.db = db

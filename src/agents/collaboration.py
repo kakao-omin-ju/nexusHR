@@ -2,6 +2,8 @@ from collections import defaultdict
 from datetime import datetime
 from supabase import Client
 
+from agents import Agent
+
 from .base import BaseAgent
 
 
@@ -13,7 +15,19 @@ class CollaborationGraphAgent(BaseAgent):
     """
 
     def __init__(self, db: Client):
-        super().__init__(name="CollaborationGraphAgent", description="협업 관계 분석", db=db)
+        super().__init__(
+            name="CollaborationGraphAgent",
+            instructions="협업 관계를 집계하고 분석합니다.",
+            db=db
+        )
+
+    def _create_agent(self) -> Agent:
+        """CollaborationGraphAgent는 규칙 기반이므로 LLM 미사용"""
+        return Agent(
+            name=self.name,
+            instructions=self._instructions,
+            model="gpt-4o",
+        )
 
     async def run(self) -> dict:
         results = {

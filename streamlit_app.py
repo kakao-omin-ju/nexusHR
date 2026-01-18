@@ -504,13 +504,25 @@ elif menu == "🏷️ 스킬 현황":
                 skill_label = claim.get("skill_label") or claim.get("skill_key", "-")
                 person = claim.get("person", {})
                 person_name = person.get("display_name", "-") if person else "-"
+                claim_id = claim.get("claim_id")
 
                 with st.expander(f"{status_emoji} **{skill_label}** - {person_name} ({confidence:.0%})"):
-                    st.markdown(f"**Claim ID**: `{claim.get('claim_id', '-')}`")
+                    st.markdown(f"**Claim ID**: `{claim_id}`")
                     st.markdown(f"**Person**: {person_name}")
                     st.markdown(f"**스킬**: {skill_label} (`{claim.get('skill_key', '-')}`)")
                     if claim.get("verifier_note"):
                         st.info(f"📝 {claim.get('verifier_note')}")
+
+                    # 단건 검증 버튼
+                    col1, col2 = st.columns([1, 3])
+                    with col1:
+                        if st.button("🔍 AI 검증", key=f"verify_{claim_id}"):
+                            agents = get_agents()
+                            with st.spinner("검증 중..."):
+                                result = run_async(agents["verify"].verify_single(str(claim_id)))
+                            st.success("검증 완료!")
+                            st.json(result)
+                            st.rerun()
 
     with tab2:
         st.markdown("#### 🔄 Claim 상태 일괄 변경")

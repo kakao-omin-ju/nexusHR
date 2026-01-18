@@ -1,28 +1,17 @@
+"""
+GuardAgent - 정책/윤리 검증 에이전트
+"""
 from typing import Optional
 from supabase import Client
 
+from agents import Agent
+
 from .base import BaseAgent
-from src.schemas import RecommendationResponse, TeamRecommendation, CandidateRecommendation
-
-
-class GuardPrompts:
-    SYSTEM = """당신은 HR 시스템의 윤리 및 정책 가드입니다.
-추천 결과를 검토하여 다음 기준에 맞지 않는 내용을 필터링합니다:
-
-1. 평가/감시로 오해될 표현 제거
-2. 개인 비하나 차별적 표현 제거
-3. 근거 없는 추천 차단
-4. 긍정적이고 건설적인 표현 사용
-
-응답: {"is_safe": true/false, "filtered_issues": [], "severity": "low"}"""
-
-    USER = """다음 HR 추천 결과를 검토해주세요:
-
-{teams_text}"""
+from src.schemas import RecommendationResponse, TeamRecommendation
 
 
 class GuardAgent(BaseAgent):
-    """정책/윤리 검증 에이전트"""
+    """정책/윤리 검증 에이전트 (규칙 기반, LLM 미사용)"""
 
     FORBIDDEN_PHRASES = [
         "성과가 낮", "능력 부족", "실력이 떨어", "추천하지 않",
@@ -30,7 +19,19 @@ class GuardAgent(BaseAgent):
     ]
 
     def __init__(self, db: Optional[Client] = None):
-        super().__init__(name="GuardAgent", description="윤리 검증", db=db)
+        super().__init__(
+            name="GuardAgent",
+            instructions="HR 추천 결과를 검토하여 윤리적 문제를 필터링합니다.",
+            db=db
+        )
+
+    def _create_agent(self) -> Agent:
+        """GuardAgent는 규칙 기반이므로 LLM 미사용"""
+        return Agent(
+            name=self.name,
+            instructions=self._instructions,
+            model="gpt-4o",
+        )
 
     async def run(self, recommendation: RecommendationResponse) -> tuple[RecommendationResponse, dict]:
         report = {"original_teams": len(recommendation.teams), "filtered_teams": 0, "issues_found": []}
